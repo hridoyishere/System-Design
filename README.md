@@ -1,11 +1,14 @@
-# System-Design
+
 ## What is System Design?
+System Design is the process of planning the architecture of a software system based on its functional and non-functional requirements. It defines how components are structured, communicate, and work together to achieve the required functionality.
 
-System Design is the process of defining the architecture, components, interfaces, and data of a system to satisfy specific requirements.
+- Defines system components, data flow, and interactions between services.
+- Helps design the system for scalability, maintainability, reliability, and performance.
 
-It involves making decisions about how different parts of a system work together, communicate, store data, and handle increasing workloads.
+## Types of System Design
+System Design is commonly divided into two complementary levels: High-Level Design (HLD) and Low-Level Design (LLD).
+![Project Screenshot](./assets/a.webp)
 
-System Design covers everything from infrastructure to application architecture and database management.
 
 ### Why is System Design important?
 
@@ -102,10 +105,7 @@ It can change over time when a device reconnects or its lease expires.
 - Static addresses are intended to remain unchanged.
 - Dynamic addresses are assigned automatically and may change.
 
-## Learning Status
 
-- [x] System Design Introduction
-- [x] Internet Protocol (IP)
 
 
 # Domain Name System (DNS)
