@@ -29,7 +29,7 @@ Without a well-designed system architecture, applications frequently fail, exper
 When it comes to software development and engineering there can be some confusion, between the two terms "System Design" and "System Architecture." Although they are related they actually refer to stages and responsibilities in creating scalable and efficient systems. It is important to grasp the differences, between System Design and System Architecture in order to effectively develop software.
 ![Difference between System Design and System Architecture](./assets/b.webp)
 
-## Horizontal and Vertical Scaling
+## Vertical and Horizontal Scaling
 
 Scaling is the process of increasing a system's capacity to handle growing workloads. Horizontal and vertical scaling are two common methods of expanding system resources.
 
@@ -48,7 +48,7 @@ Vertical scaling, also known as scaling up, involves increasing the resources of
   - Hardware upgrades may require downtime.
   - Increasing resources may not resolve application-level bottlenecks.
 
-## Horizontal Scaling
+# Horizontal Scaling
 
 Horizontal scaling, also known as scaling out, involves adding more machines or application instances to distribute workloads. A load balancer is commonly used to distribute incoming requests across instances.
 ![Horizontal Scaling](./assets/d.webp)
@@ -178,3 +178,137 @@ A distributed task scheduler is a system that is responsible for scheduling and 
   Using a standalone task scheduler: A standalone task scheduler is a separate system that is responsible for scheduling and executing tasks in a distributed system. This approach can be simple to implement and allows for flexibility in terms of the types of tasks that can be scheduled.
   Using a built-in task scheduler: Some distributed systems, such as container orchestration platforms or cloud-based serverless platforms, have built-in task schedulers that can be used to schedule tasks within the system.
   Using a cloud-based task scheduler: Cloud-based task schedulers, such as Amazon Simple Notification Service (SNS) or Google Cloud Scheduler, can be used to schedule tasks in a distributed system.
+
+# Microservices
+
+Microservices architecture is a software design approach in which an application is divided into small services, each responsible for a specific business function. These services communicate over a network to support the application's overall functionality.
+
+- Each service can be developed, deployed, and scaled independently.
+  Different services can use different technologies based on their requirements.
+- Example: An e-commerce application may use separate services for product management, shopping carts, orders, and payments.
+
+![image](./assets/f.webp)
+![image](./assets/g.webp)
+
+Real-World Applications
+Microservices are commonly used in applications that require frequent updates, flexible scaling, and multiple business functions
+
+- Banking Systems: Separate services manage accounts, transactions, payments, and fraud detection.
+- E-commerce: Services handle product catalogs, shopping carts, orders, and payments.
+- Ride-Hailing Apps: Services manage ride booking, driver matching, location tracking, and payments.
+- OTT Platforms: Services handle user accounts, video streaming, subscriptions, and recommendations.
+
+## Working of Microservices Architecture
+
+In microservices architecture, a client request passes through the appropriate services to complete an operation.
+![image](./assets/h.webp)
+
+- The request flow works as follows:
+  Client Request: A user sends a request from a web or mobile application.
+  Request Routing: An API Gateway or another entry point forwards the request to the appropriate service.
+  Service Processing: The receiving service processes the request and accesses its data when required.
+  Service Communication: The service communicates with other services if additional operations are needed.
+  Response: The result is returned to the client through the entry point.
+
+## Components of Microservices Architecture
+
+Microservices architecture uses several components and patterns to manage requests, communication, and data.
+
+- Microservices: Individual services responsible for specific business functions, such as orders or payments.
+- API Gateway: Routes client requests to the appropriate services and can handle common security concerns.
+- Service Discovery: Helps services locate available instances of other services.
+- Message Broker: Supports asynchronous communication between services using messages.
+- Database per Service: Allows services to own their data and reduces direct data dependencies.
+
+## Real-World Example of Microservices
+
+Consider an e-commerce application where different services manage shopping operations, from browsing products to completing an order.
+![image](./assets/i.webp)
+
+- The main services involved in an e-commerce application include:
+  - User Service: Manages customer accounts and authentication.
+  - Catalog Service: Maintains product information, prices, and availability details.
+  - Cart Service: Manages products added to the shopping cart.
+  - Order Service: Creates orders and coordinates order processing.
+  - Payment Service: Processes payments and returns transaction results.
+  - Notification Service: Sends order confirmations and status updates.
+
+# Message Queues - System Design
+
+Message queues enable asynchronous communication between system components by temporarily storing messages between producers and consumers. They allow services to operate independently and process workloads at different rates.
+
+- Improve scalability by allowing multiple consumers to process queued work.
+  Help handle traffic spikes by buffering messages until consumers can process them.
+
+- Example: In an e-commerce application, when a customer places an order, the Order Service can send a message to a queue. Other services can process payment, inventory updates, or notifications asynchronously without making the customer wait for every operation to finish.
+  ![image](./assets/j.png)
+
+# Databases in Designing Systems
+
+Understanding databases is essential in system design because they are the foundation for managing and storing data efficiently. Having in-depth knowledge of database concepts allows designers to make informed decisions about how data will be stored, queried, and managed within the system. It ensures that the system can handle large volumes of data effectively, while also ensuring data integrity and security.
+
+## SQL Vs NoSQL Databases in System Design
+
+![image](./assets/k.png)
+
+## SQL Database
+
+SQL databases are relational databases that organize data into tables consisting of rows and columns. They use Structured Query Language (SQL) to store, retrieve, and manage data.
+
+## NoSQL Database
+
+NoSQL databases are non-relational databases that organize data using alternative data models. They are commonly classified into four types:
+
+## Choosing Between SQL and NoSQL Databases
+
+Database selection depends on the application's functional requirements, workload, and scalability needs.
+
+- When to Choose SQL
+  When the application requires complex queries, joins, and reporting.
+  When data has well-defined relationships and integrity constraints.
+  When multiple operations require reliable ACID transactions.
+  When managing banking, order processing, or inventory management systems.
+  When to Choose NoSQL
+
+- When the application requires frequently evolving data structures.
+  When non-relational data models better match application access patterns.
+  When the workload requires distributed data storage or specialized read and write operations.
+  When managing user sessions, product catalogs, or social networks.
+
+A system can also use both database types. For example, an e-commerce platform can use PostgreSQL for order processing, MongoDB for product catalogs, and Redis for caching.
+
+
+# Block, Object, and File Storage in System Design
+Storage is a fundamental component of system design that determines how data is stored, accessed, and managed. The three primary types of storage are block, object, and file storage.
+
+- Storage selection depends on the application workload and data access patterns.
+- Each storage type offers different trade-offs in performance, scalability, and cost.
+![image](./assets/l.webp)
+
+## 1. Block Storage
+Block storage divides data into fixed-size, individually addressable blocks.
+
+- A file system or application manages these blocks to perform read and write operations.
+- It is suitable for databases, virtual machines, and transactional workloads.
+![image](./assets/m.webp)
+Example: A database running on a cloud virtual machine uses Amazon EBS to store database files and transaction logs.
+
+## 2. Object Storage
+Object storage stores data as independent objects, each containing actual data, metadata, and a unique identifier.
+
+- Objects are typically accessed through APIs using a flat logical namespace.
+- It is suitable for large volumes of unstructured data.
+![image](./assets/n.webp)
+Example: A video-streaming platform uses Amazon S3 to store videos, thumbnails, and other media files.
+
+## 3. File Storage
+File storage organizes data into a hierarchical structure of files and directories.
+
+- Files are accessed through directory paths.
+- Network file systems allow multiple users and applications to access shared files.
+![image](./assets/o.webp)
+
+
+# Indexing in System Design
+System design is a complicated system that involves developing efficient and scalable solutions to satisfy the demands of modern applications. One crucial thing of system design is indexing, a way used to optimize information retrieval operations. In this article, we will delve into the idea of indexing, its significance, numerous types, and best practices for implementing indexing in system layout.
+
