@@ -1,3 +1,25 @@
+# Welcome to My System Design Repository!
+
+Welcome to my System Design learning repository!
+
+In this repository, I document and organize the system design concepts and topics that I learn from various free and open learning resources.
+
+My goal is to understand how real-world software systems work, how they are designed, and how different components work together to build reliable, scalable, and maintainable applications.
+
+I mainly document the concepts that I find useful in my day-to-day development. Whenever I need to understand something new or explore a topic beyond what I have already covered, I research it using different learning resources and add my notes here.
+
+### Learning Resources
+
+The following resources have helped me a lot throughout my learning journey. You can explore them to gain a deeper understanding of system design concepts.
+
+I also continue to use these resources whenever I need to explore a topic in more depth.
+
+**Learning is a continuous process. This repository will grow as I learn, practice, and gain more experience.**
+
+Thanks for visiting!
+
+![Project Screenshot](./assets/aa.png)
+
 ## What is System Design?
 
 System Design is the process of planning the architecture of a software system based on its functional and non-functional requirements. It defines how components are structured, communicate, and work together to achieve the required functionality.
@@ -277,38 +299,40 @@ Database selection depends on the application's functional requirements, workloa
 
 A system can also use both database types. For example, an e-commerce platform can use PostgreSQL for order processing, MongoDB for product catalogs, and Redis for caching.
 
-
 # Block, Object, and File Storage in System Design
+
 Storage is a fundamental component of system design that determines how data is stored, accessed, and managed. The three primary types of storage are block, object, and file storage.
 
 - Storage selection depends on the application workload and data access patterns.
 - Each storage type offers different trade-offs in performance, scalability, and cost.
-![image](./assets/l.webp)
+  ![image](./assets/l.webp)
 
 ## 1. Block Storage
+
 Block storage divides data into fixed-size, individually addressable blocks.
 
 - A file system or application manages these blocks to perform read and write operations.
 - It is suitable for databases, virtual machines, and transactional workloads.
-![image](./assets/m.webp)
-Example: A database running on a cloud virtual machine uses Amazon EBS to store database files and transaction logs.
+  ![image](./assets/m.webp)
+  Example: A database running on a cloud virtual machine uses Amazon EBS to store database files and transaction logs.
 
 ## 2. Object Storage
+
 Object storage stores data as independent objects, each containing actual data, metadata, and a unique identifier.
 
 - Objects are typically accessed through APIs using a flat logical namespace.
 - It is suitable for large volumes of unstructured data.
-![image](./assets/n.webp)
-Example: A video-streaming platform uses Amazon S3 to store videos, thumbnails, and other media files.
+  ![image](./assets/n.webp)
+  Example: A video-streaming platform uses Amazon S3 to store videos, thumbnails, and other media files.
 
 ## 3. File Storage
+
 File storage organizes data into a hierarchical structure of files and directories.
 
 - Files are accessed through directory paths.
 - Network file systems allow multiple users and applications to access shared files.
-![image](./assets/o.webp)
-
+  ![image](./assets/o.webp)
 
 # Indexing in System Design
-System design is a complicated system that involves developing efficient and scalable solutions to satisfy the demands of modern applications. One crucial thing of system design is indexing, a way used to optimize information retrieval operations. In this article, we will delve into the idea of indexing, its significance, numerous types, and best practices for implementing indexing in system layout.
 
+System design is a complicated system that involves developing efficient and scalable solutions to satisfy the demands of modern applications. One crucial thing of system design is indexing, a way used to optimize information retrieval operations. In this article, we will delve into the idea of indexing, its significance, numerous types, and best practices for implementing indexing in system layout.
