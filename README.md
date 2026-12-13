@@ -1,499 +1,180 @@
-
 ## What is System Design?
+
 System Design is the process of planning the architecture of a software system based on its functional and non-functional requirements. It defines how components are structured, communicate, and work together to achieve the required functionality.
 
 - Defines system components, data flow, and interactions between services.
 - Helps design the system for scalability, maintainability, reliability, and performance.
 
 ## Types of System Design
+
 System Design is commonly divided into two complementary levels: High-Level Design (HLD) and Low-Level Design (LLD).
 ![Project Screenshot](./assets/a.webp)
 
-
 ### Why is System Design important?
 
-- Helps build systems that satisfy business requirements.
-- Makes applications scalable and maintainable.
-- Helps identify potential performance bottlenecks.
-- Makes architectural changes easier to manage.
-- Helps build reliable and efficient systems.
+applications must be able to handle millions of users at time, process huge amounts of data in real time, and remain available 24/7. From social media platforms to financial systems, the demand for scalable, reliable, and efficient software has never been higher. This is where System Design comes in and provides the blueprint for building robust systems that meet these challenges head-on.
 
----
+Without a well-designed system architecture, applications frequently fail, experience poor performance results high maintenance costs. The following points highlight the critical need for a robust system design architecture.
 
-# 01. Internet Protocol (IP)
+- To Build Scalable Systems
+- To Ensure Reliability
+- To Optimize Performance
+- To Reduce Costs
+- To Prepare for the Unexpected
+- To Collaborate Effectively
+- To Future-Proof Systems
 
-## What is an IP Address?
+## Difference between System Design and System Architecture
 
-An IP (Internet Protocol) address is a numerical identifier assigned to a device or network interface to enable communication over an IP network.
+When it comes to software development and engineering there can be some confusion, between the two terms "System Design" and "System Architecture." Although they are related they actually refer to stages and responsibilities in creating scalable and efficient systems. It is important to grasp the differences, between System Design and System Architecture in order to effectively develop software.
+![Difference between System Design and System Architecture](./assets/b.webp)
 
-It helps devices identify the destination of data and route information between networks.
+## Horizontal and Vertical Scaling
 
-## IP Versions
+Scaling is the process of increasing a system's capacity to handle growing workloads. Horizontal and vertical scaling are two common methods of expanding system resources.
 
-### IPv4
+- Scaling can be performed manually or automatically based on demand.
+- The choice of scaling method depends on workload, architecture and resource requirements.
 
-IPv4 (Internet Protocol Version 4) uses a 32-bit addressing system.
+# Vertical Scaling
 
-It is represented using four decimal numbers separated by dots.
+Vertical scaling, also known as scaling up, involves increasing the resources of an existing machine, such as CPU, RAM or storage, without adding more machines.
+![Vertical Scaling](./assets/c.webp)
 
-- Address size: 32 bits
-- Format: Dotted-decimal notation
-- Available addresses: Approximately 4.3 billion
+- Advantages:
+  - Requires minimal changes to application architecture.
+  - Avoids communication overhead between multiple nodes.
+- Limitations:
+  - Hardware upgrades may require downtime.
+  - Increasing resources may not resolve application-level bottlenecks.
 
-**Example:**
-`102.22.192.181`
+## Horizontal Scaling
 
-### IPv6
+Horizontal scaling, also known as scaling out, involves adding more machines or application instances to distribute workloads. A load balancer is commonly used to distribute incoming requests across instances.
+![Horizontal Scaling](./assets/d.webp)
 
-IPv6 (Internet Protocol Version 6) was developed to address the limitations of IPv4, particularly its limited address space.
+- Advantages:
+  - Supports dynamic resource allocation through auto-scaling.
+  - Allows rolling maintenance without necessarily interrupting services when redundancy is configured.
+- Limitations:
+  - Makes data synchronization and consistency more challenging when data is distributed.
+  - Introduces additional network communication overhead.
 
-It uses a 128-bit addressing system represented using hexadecimal numbers separated by colons.
+## What are the components of System Design?
 
-- Address size: 128 bits
-- Format: Hexadecimal notation
-- Available addresses: Approximately 3.4 × 10³⁸
+System Design involves looking at the system's requirements, determining its assumptions and limitations, and defining its high-level structure and components. The primary elements of system design, including databases, load balancers, and messaging systems, will be discussed.
+![image](./assets/e.png)
 
-**Example:**
-`2001:0db8:85a3:0000:0000:8a2e:0370:7334`
+# 1. Load Balancer
 
-## Types of IP Addresses
+Incoming requests or workloads are divided across several distinct resources or servers using a load balancer, a component of system design. When a system has many servers and has to divide requests evenly among them, or when a system receives a large number of requests and wants to split them up across multiple servers to prevent overloading any one of them, this can be useful.
 
-### 1. Public IP
+- Some common types of load balancers include:
+  - Layer 4 load balancers: It functions at the OSI model's Transport layer, allocating requests according to their TCP/UDP port numbers and source and destination IP addresses.
+  - Layer 7 load balancers: Distributing requests according to their content, including the URL or HTTP method type, it functions at the OSI model's application layer.
+  - Global load balancers are used in distributed systems to distribute requests among multiple servers located in different geographic regions.
+  - Application load balancers are specialized load balancers that are designed to work with specific types of applications or protocols, such as HTTP or HTTPS.
 
-A public IP address is globally routable and allows communication over the public internet.
+# 2. Caching
 
-**Example:** An IP address assigned to a home router by an Internet Service Provider (ISP).
+A technique for temporarily storing frequently requested data that speeds up its retrieval when needed again called caching. The main database or data source is less burdened when caching is included in system architecture, which enhances performance and efficiency.
 
-Multiple devices in a home network can share one public IPv4 address through Network Address Translation (NAT).
+- Here’s how caching works and why it’s beneficial:
+  - Quick Access: When data is cached, it’s stored in a faster, temporary storage (like memory) instead of being fetched repeatedly from a slower storage source. This makes retrieving information faster.
+  - Reduces Database Load: The system can process more requests without experiencing any lag by keeping frequently used or popular data in the cache instead of constantly querying the main database.
+  - Improves User Experience: Faster data access means faster response times for users, which improves the overall experience on websites or apps.
 
-### 2. Private IP
+# 3. Content Delivery Network (CDN)
 
-A private IP address is used for communication within private networks, such as home, office, or organizational networks.
+A Content Delivery Network (CDN) is a network of servers spread across different regions that enables faster delivery of content to users, such as webpages, movies, and photos. A CDN is utilized in most system designs to increase the speed and dependability of content delivery to consumers, particularly when they are dispersed across many geographical locations.
 
-Private IPv4 addresses are not directly routable over the public internet.
+- How a CDN works?
+  when a user requests content (like a video or an image), instead of retrieving it from the main server, the request is handled by a nearby CDN server, which has a cached copy of the content. This reduces the distance the data has to travel, making it load faster for the user.
 
-**Example:** Your laptop might receive `192.168.1.10` from your home router.
+# 4. API Gateways
 
-### 3. Static IP
+An API Gateway is like a central doorway or "traffic controller" for requests coming into a system. In system design, it acts as a single entry point for clients (such as apps or websites) to access multiple backend services in an organized and secure way.
 
-A static IP address is configured or reserved to remain unchanged over time.
+- Let's see how it works:
+  Request Routing: A client submits a request to the API Gateway when it wants information or actions from several services. After forwarding the request to the appropriate services, the gateway compiles their answers and provides the client with a single, unified response.
+  Simplifies Client Interaction: Without an API Gateway, clients might need to connect directly to each service individually, which can be complex. The API Gateway simplifies this by hiding the backend details from clients.
+  Security and Monitoring: The gateway can handle security features like authentication (checking user identities) and authorization (checking what they’re allowed to do). It also helps monitor traffic, so you can track and log usage, spot issues, or prevent attacks.
+  Load Management: In busy systems, the gateway can help balance and control the flow of requests to prevent overload, ensuring smoother performance.
 
-It is useful when a device or server needs a predictable IP address.
+# 5. Key-value stores
 
-**Common use cases:**
-- Server hosting
-- Remote access
-- Network infrastructure
+One kind of NoSQL database that is meant for storing data as a collection of key-value pairs is called a key-value store. Every piece of data is kept in a key-value store under a distinct key, and the data itself serves as the value. Since key-value stores allow for quick access to data by key, they are typically used to store data that is accessed frequently.
 
-### 4. Dynamic IP
+- Key-value stores come in a variety of forms, such as persistent key-value stores, which store data on disk or in a distributed file system for durability, and in-memory key-value stores, which store data in memory for quick access.
+- Key-value stores are generally simpler to use and more scalable than other types of databases, such as RDBMS. However, they are not as well-suited for storing complex structured data that requires advanced querying capabilities.
 
-A dynamic IP address is assigned automatically, commonly through DHCP (Dynamic Host Configuration Protocol).
+# 6. Blob storage & Databases
 
-It can change over time when a device reconnects or its lease expires.
+Blob storage and database systems are two different types of storage systems that can be used to store and manage data.
 
-**Example:** Your laptop receives an IP address automatically when connecting to Wi-Fi.
+Large volumes of unstructured data, including documents, photos, videos, and audio files, can be stored in blob storage, sometimes referred to as object storage. In general, blob storage systems are very scalable and capable of managing several requests at once. They are widely used to store frequently accessible material, such user-generated content or media files.
 
----
+On the other hand, database systems are made to hold structured data that has been arranged in a particular manner. RDBMSs, NoSQL databases, and in-memory databases are among the several kinds of database systems. Database systems are typically used to store data that needs to be queried and accessed in a structured way, such as customer records or financial transactions.
 
-## Key Takeaways
+# 7. Rate limiters
 
-- IP stands for Internet Protocol.
-- IP addresses enable device identification and network communication.
-- IPv4 uses 32 bits, while IPv6 uses 128 bits.
-- Public IP addresses are globally routable.
-- Private IP addresses are used within private networks.
-- Static addresses are intended to remain unchanged.
-- Dynamic addresses are assigned automatically and may change.
+System design components known as rate limiters are used to restrict the rate at which a system or application responds to requests or carries out specific tasks. This can be helpful in a variety of situations, such as when a system has to guard against receiving too many requests or when a company want to stop a particular user or group of users from submitting excessive requests that can affect the system's performance.
 
+- Some common types of rate limiters include:
+  Request rate limiters are used to limit the number of requests that a system or application processes within a given time period.
+  User rate limiters are used to limit the rate at which a specific user or group of users can make requests to a system or application.
+  Token bucket rate limiters are used to limit the rate at which requests are processed by a system by allowing a certain number of requests to be processed in each time period, with any excess requests being held in a "bucket" until the next time period.
 
+# 8. Monitoring System
 
+A monitoring system is a system design component that is used to collect, analyze, and report on various metrics and performance data related to a system or application. This can be useful in a number of different scenarios, such as when a system needs to track its own performance and availability, or when an organization needs to monitor the performance of its systems and applications to ensure that they are meeting their desired service levels.
 
-# Domain Name System (DNS)
+- Some common types of monitoring systems include:
+  Network monitoring systems, are used to monitor the performance of a network and its various components, such as routers, switches, and servers.
+  System monitoring systems, are used to monitor the performance of a computer system and its various components, such as the CPU, memory, and disk usage.
+  Application monitoring systems, are used to monitor the performance of specific applications or services, such as web servers or databases.
 
-## What is DNS?
+# 9. Distributes system messaging queue
 
-DNS (Domain Name System) is a distributed naming system that translates human-readable domain names into IP addresses.
+A distributed system messaging queue is a system that enables the exchange of messages between different nodes in a distributed system. Messaging queues allow nodes to communicate asynchronously, decoupling the sender and receiver of a message and enabling each node to operate independently.
 
-Computers communicate using IP addresses, but humans find domain names easier to remember.
+- There are several different types of messaging queues, including:
+  Point-to-point queues: In this type of queue, messages are delivered to a specific recipient.
+  Publish-subscribe queues: In this type of queue, messages are published to a topic and are delivered to all subscribers to that topic.
+  Hybrid queues: Hybrid queues combine elements of both point-to-point and publish-subscribe queues, allowing messages to be delivered to specific recipients or to all subscribers to a topic.
 
-For example:
+# 10. Distributed unique id generator
 
-`google.com` → IP address of Google's server.
+A distributed unique ID generator is a system that generates unique identifiers (IDs) that can be used to identify objects or entities in a distributed system. These IDs are typically used to uniquely identify items in a database or to provide a stable identifier for a resource that is accessed over the network.
 
-DNS works like the internet's phone book, helping browsers locate the servers associated with domain names.
+- There are several approaches to generating distributed unique IDs:
+  Using a centralized service
+  Using a distributed consensus algorithm
+  Using timestamps
 
-## How DNS Works
+# 11. Distributes search
 
-When a user enters `example.com` into a browser, DNS resolution generally follows these steps:
+Distributed search refers to the practice of using multiple nodes or servers to index and search large datasets in a distributed system. Distributed search can be used to improve the performance and scalability of search operations, as it allows for parallel processing of search queries and the distribution of data across multiple nodes.
 
-1. **DNS Resolver:** The recursive resolver receives the DNS query.
-2. **Root DNS Server:** Directs the resolver toward the appropriate Top-Level Domain (TLD) server.
-3. **TLD DNS Server:** Directs the resolver toward the domain's authoritative nameserver.
-4. **Authoritative DNS Server:** Provides the requested DNS record.
-5. **DNS Resolver:** Returns the IP address to the browser and may cache the result.
+- There are several approaches to implementing distributed search, including:
+  Using a distributed search engine: A distributed search engine is a search platform that is designed to scale horizontally across multiple nodes. These systems typically use a distributed index to store the data being searched, allowing for parallel processing of search queries.
+  Using a database with search capabilities: Some databases, such as MongoDB and Cassandra, have built-in search capabilities that allow for the indexing and searching of data stored in the database.
+  Using a cloud-based search service: Cloud-based search services, such as Amazon Elastic search Service and Google Cloud Search, can be used to implement distributed search in a distributed system. These services are typically highly scalable and fault-tolerant.
 
-The browser can then connect to the destination server.
+# 12. Distributed logging services
 
-## DNS Record Types
+Distributed logging refers to the practice of collecting, storing, and analyzing log data from multiple sources in a distributed system. This can be useful for tracking the health and performance of a distributed system, as well as for debugging issues that may arise.
 
-| Record | Purpose |
-|---|---|
-| A | Maps a domain to an IPv4 address. |
-| AAAA | Maps a domain to an IPv6 address. |
-| CNAME | Creates an alias for another domain name. |
-| MX | Specifies mail servers for a domain. |
-| NS | Identifies authoritative nameservers. |
-| TXT | Stores text information, often used for domain verification and email security. |
+- There are several approaches to implementing distributed logging, including:
+  Using a centralized logging service
+  Using a distributed logging system
+  Using a cloud-based logging service
 
-## DNS Caching
+# 13. Distributes task scheduler
 
-DNS caching temporarily stores DNS lookup results to avoid repeating the entire resolution process.
+A distributed task scheduler is a system that is responsible for scheduling and executing tasks in a distributed system. A task scheduler can be used to automate the execution of tasks at regular intervals, on a specific schedule, or in response to certain events.
 
-**TTL (Time To Live):** Determines how long a DNS record can be cached.
-
-Benefits:
-- Reduces DNS lookup time.
-- Reduces unnecessary DNS queries.
-- Improves overall performance.
-
-## Practical Example
-
-When deploying a React frontend on Vercel and connecting a custom domain, DNS records help direct visitors to the correct hosting infrastructure.
-
-## Key Takeaways
-
-- DNS translates domain names into IP addresses.
-- DNS uses a hierarchical structure.
-- Recursive resolvers perform DNS resolution on behalf of clients.
-- DNS records contain different types of information.
-- DNS caching improves lookup performance.
-- TTL controls how long cached DNS records remain valid.
-
-## Learning Status
-
-- [x] DNS (Domain Name System)
-
-# Load Balancing
-
-## What is Load Balancing?
-
-Load balancing is the process of distributing incoming network traffic across multiple servers to prevent any single server from becoming overloaded.
-
-It improves application performance, availability, and reliability.
-
-## Why is Load Balancing Important?
-
-Imagine an application running on a single server. If thousands of users access it simultaneously, the server may become overloaded.
-
-Load balancing solves this problem by distributing incoming requests across multiple backend servers.
-
-Benefits:
-
-- Distributes traffic efficiently.
-- Prevents individual servers from becoming overloaded.
-- Improves application availability.
-- Helps scale applications horizontally.
-- Supports health checks and failure handling.
-
-## How Load Balancing Works
-
-1. A client sends a request.
-2. The load balancer receives the request.
-3. It selects a suitable healthy backend server.
-4. The selected server processes the request.
-5. The response is returned to the client.
-
-## Load Balancing Algorithms
-
-### 1. Round Robin
-
-Distributes requests sequentially across available servers.
-
-### 2. Weighted Round Robin
-
-Distributes requests according to server capacity or assigned weights.
-
-### 3. Least Connections
-
-Sends new requests to the server with the fewest active connections.
-
-### 4. IP Hash
-
-Uses a client's IP address to determine which backend server receives the request.
-
-## Types of Load Balancing
-
-### Layer 4 Load Balancing
-
-Operates at the transport layer using information such as IP addresses and TCP/UDP ports.
-
-### Layer 7 Load Balancing
-
-Operates at the application layer and can make routing decisions using HTTP information such as URLs, headers, and cookies.
-
-### DNS Load Balancing
-
-Uses DNS responses to direct clients toward different IP addresses.
-
-Note: DNS-based distribution is different from a dedicated real-time load balancer. DNS caching and client behavior can affect traffic distribution.
-
-## Health Checks
-
-Load balancers can periodically check whether backend servers are healthy.
-
-If a server becomes unhealthy, the load balancer can stop sending new requests to it.
-
-## Practical Example
-
-Suppose a restaurant ordering application has three backend servers:
-
-- Server A
-- Server B
-- Server C
-
-Instead of sending every request to Server A, the load balancer distributes requests across all three servers.
-
-This reduces the workload on individual servers.
-
-## Key Takeaways
-
-- Load balancing distributes incoming traffic.
-- It improves availability and performance.
-- Different algorithms determine how requests are distributed.
-- Layer 4 and Layer 7 load balancing operate at different network layers.
-- Health checks help avoid unhealthy servers.
-- A load balancer itself should be designed to avoid becoming a single point of failure.
-
-## Learning Status
-
-- [x] Load Balancing
-
-
-# Clustering
-
-## What is Clustering?
-
-Clustering is the process of connecting multiple computers or servers (called nodes) so they work together as a coordinated system.
-
-A cluster can improve performance, scalability, fault tolerance, and high availability.
-
-## Why is Clustering Important?
-
-Imagine an application running on one server. If that server fails, the entire application may become unavailable.
-
-Clustering helps reduce this risk by allowing multiple nodes to participate in providing a service.
-
-Benefits:
-
-- Improves fault tolerance.
-- Supports high availability.
-- Allows workloads to be distributed.
-- Provides scalability.
-- Supports failover when a node fails.
-
-## How Clustering Works
-
-A cluster contains multiple interconnected nodes.
-
-Each node performs a specific role or participates in providing the same service.
-
-Cluster management mechanisms monitor node health and coordinate activities such as workload distribution and failover.
-
-## Types of Clustering
-
-### 1. Active-Active Cluster
-
-Multiple nodes actively process requests or workloads simultaneously.
-
-Benefits:
-- Better resource utilization.
-- Supports increased workloads.
-- Can improve availability.
-
-### 2. Active-Passive Cluster
-
-One node actively handles workloads while another remains on standby.
-
-If the active node fails, the standby node can take over.
-
-Benefits:
-- Supports failover.
-- Helps maintain service availability.
-- Provides a backup node.
-
-## Important Clustering Concepts
-
-### Node
-
-An individual computer or server participating in a cluster.
-
-### Failover
-
-The process of transferring workloads to another available node when the current node fails.
-
-### Fault Tolerance
-
-The ability of a system to continue operating when some components fail.
-
-### High Availability
-
-The ability of a system to remain accessible with minimal downtime.
-
-## Clustering vs Load Balancing
-
-| Clustering | Load Balancing |
-|---|---|
-| Groups multiple nodes into a coordinated system. | Distributes incoming requests across servers. |
-| Focuses on coordination, availability, and fault tolerance. | Focuses on traffic distribution. |
-| May support failover. | May route traffic away from unhealthy servers. |
-
-A cluster can use a load balancer, but clustering and load balancing are different concepts.
-
-## Practical Example
-
-Imagine a database cluster containing three database nodes.
-
-If the primary database node becomes unavailable, another eligible node may take over depending on the cluster's configuration and replication mechanism.
-
-This helps maintain database availability.
-
-## Key Takeaways
-
-- Clustering connects multiple nodes.
-- Nodes work together as a coordinated system.
-- Active-Active and Active-Passive are common cluster configurations.
-- Failover helps recover from node failures.
-- Clustering can improve availability and fault tolerance.
-- Clustering is not the same as load balancing.
-
-## Learning Status
-
-- [x] Clustering
-
-
-# Caching
-
-## What is Caching?
-
-Caching is a technique used to temporarily store frequently accessed data in faster storage so future requests can retrieve it more quickly.
-
-Instead of repeatedly performing expensive operations, an application can retrieve previously stored results from a cache.
-
-## Why is Caching Important?
-
-Imagine an application where thousands of users request the same restaurant menu.
-
-Without caching, every request might query the database.
-
-Caching allows frequently requested menu data to be served from faster storage.
-
-Benefits:
-
-- Reduces database workload.
-- Improves response time.
-- Reduces repeated computation.
-- Improves application performance.
-- Can reduce infrastructure costs.
-
-## How Caching Works
-
-Caching generally follows two important scenarios:
-
-### 1. Cache Hit
-
-The requested data already exists in the cache.
-
-The application retrieves it directly without accessing the primary data source.
-
-### 2. Cache Miss
-
-The requested data is not available in the cache.
-
-The application retrieves it from the original data source and may store it in the cache for future requests.
-
-## Cache Expiration
-
-### TTL (Time To Live)
-
-TTL determines how long cached data remains valid.
-
-After expiration, the cached entry may be removed or treated as expired.
-
-### Cache Invalidation
-
-Cache invalidation is the process of removing or updating cached data when the original data changes.
-
-It helps prevent applications from serving outdated information.
-
-## Cache Eviction Strategies
-
-When a cache reaches its storage limit, it may need to remove existing entries.
-
-Common strategies include:
-
-### LRU (Least Recently Used)
-
-Removes the data that has not been accessed for the longest time.
-
-### LFU (Least Frequently Used)
-
-Removes the data that has been accessed the fewest times.
-
-### FIFO (First In, First Out)
-
-Removes the oldest cached entry first.
-
-## Common Caching Strategies
-
-### 1. Cache-Aside
-
-The application checks the cache first.
-
-If the data is missing, it retrieves the data from the database and then stores it in the cache.
-
-### 2. Write-Through
-
-When data is written, the application updates both the cache and the underlying data store as part of the write operation.
-
-### 3. Write-Back
-
-The application writes data to the cache first and updates the underlying data store later.
-
-This can improve write performance, but introduces additional data-loss risks if the cache fails before data is persisted.
-
-## Where is Caching Used?
-
-- Browser caching.
-- DNS caching.
-- Operating system caching.
-- Application-level caching.
-- Database caching.
-- Content Delivery Networks (CDNs).
-
-## Practical Example
-
-In a restaurant ordering application, menu information is frequently requested by customers.
-
-Instead of querying the database every time:
-
-1. The application checks Redis for menu data.
-2. If the data exists, Redis returns it.
-3. If the data is missing, the application queries the database.
-4. The result is stored in Redis for future requests.
-
-This reduces repeated database queries and improves response time.
-
-## Key Takeaways
-
-- Caching stores frequently accessed data in faster storage.
-- Cache hits avoid expensive data retrieval.
-- Cache misses require retrieving data from the original source.
-- TTL controls cache expiration.
-- Cache invalidation helps manage outdated data.
-- LRU, LFU, and FIFO are common eviction strategies.
-- Cache-aside, write-through, and write-back are common caching strategies.
-- Redis is a popular in-memory data store used for caching.
-
-## Learning Status
-
-- [x] Caching
+- There are several approaches to implementing a distributed task scheduler, including:
+  Using a standalone task scheduler: A standalone task scheduler is a separate system that is responsible for scheduling and executing tasks in a distributed system. This approach can be simple to implement and allows for flexibility in terms of the types of tasks that can be scheduled.
+  Using a built-in task scheduler: Some distributed systems, such as container orchestration platforms or cloud-based serverless platforms, have built-in task schedulers that can be used to schedule tasks within the system.
+  Using a cloud-based task scheduler: Cloud-based task schedulers, such as Amazon Simple Notification Service (SNS) or Google Cloud Scheduler, can be used to schedule tasks in a distributed system.
